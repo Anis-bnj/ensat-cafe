@@ -1,0 +1,198 @@
+:root { --ease: cubic-bezier(.19,.78,.22,1); --spring: cubic-bezier(.23,1.42,.44,1); }
+body { overflow-x:clip; }
+[hidden] { display:none !important; }
+.ico { flex:none; width:20px; height:20px; display:inline-block; vertical-align:middle; fill:none;
+       stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.85; }
+.scroll-track { position:fixed; inset:0 0 auto; height:4px; pointer-events:none; z-index:120; }
+#read-line { display:block; height:100%; transform:scaleX(0); transform-origin:left; background:var(--accent-line); }
+.toast { max-width:min(395px,90vw); pointer-events:none; z-index:70; }
+button { touch-action:manipulation; }
+button, input, select, textarea { -webkit-tap-highlight-color:transparent; }
+button:focus-visible { outline:3px solid var(--ring); outline-offset:3px; }
+html :is(button, select, input, .card, .feature, .stat, .product, .order, .task, .tracking, .art, .pick-mark, .cartrow, .chip, .mark, .brand-icon) {
+  transition: transform .32s var(--ease), background-color .22s, color .22s, border-color .25s, box-shadow .32s var(--ease);
+}
+html :is(.progress > div, .trackbar > span) { transition:width .72s var(--ease); }
+html .toast.renotify { animation:notice-in .48s var(--ease); }
+html :is(.task,.product):active { transition-duration:100ms; }
+@media (hover:hover) and (pointer:fine) {
+  html button:not(:disabled,:is(.pick-food,.pick-task,[data-power])):hover { transform:translateY(-2px); }
+  html :is(.stat,.feature,.card,.order,.tracking):hover { transform:translateY(-3px); box-shadow:0 13px 30px -12px #123a7929; }
+  html .mark:hover, html .brand:hover .brand-icon { transform:rotate(-10deg) scale(1.08); }
+}
+html button:not(:disabled):active { transform:scale(.935); transition-duration:.085s; }
+html .picked { animation:pick-card .56s var(--ease); }
+html .popped { animation:pop-symbol .62s var(--ease); }
+html .arriving { animation:in-place .62s var(--ease) backwards; animation-delay:var(--lag,0ms); }
+html .arriving :is(.trackbar span,.progress>div,.bar,.count-line i) { animation:grow .85s .11s var(--ease) backwards; transform-origin:0 100%; }
+html .arriving .bar { animation-name:grow-up; }
+html .arriving :is(.art,.stat-symbol,.pet,.city) { animation:pop-symbol .76s var(--ease) backwards; animation-delay:calc(var(--lag,0ms) + 90ms); }
+@keyframes in-place {
+  from { transform:translate3d(0,var(--dy,46px),0) scale(.956); }
+  70% { transform:translate3d(0,-2px,0) scale(1.002); }
+  to { transform:none; }
+}
+@keyframes pick-card {
+  0% { transform:scale(1); }
+  22% { transform:scale(.968); }
+  55% { transform:translateY(-7px) scale(1.012); }
+  100% { transform:none; }
+}
+@keyframes pop-symbol {
+  0% { transform:scale(.66) rotate(-10deg); }
+  47% { transform:scale(1.19) rotate(6deg); }
+  72% { transform:scale(.96) rotate(-2deg); }
+  100% { transform:none; }
+}
+@keyframes grow { from {transform:scaleX(0)} }
+@keyframes grow-up { from {transform:scaleY(0)} }
+@keyframes notice-in { from { transform:translateY(115%) scale(.94); } }
+@media(max-width:540px){
+  .toast { left:50%; right:auto; bottom:16px; translate:-50% 0; width:max-content; text-align:center; font-size:13px; }
+}
+
+@media(hover:hover) and (pointer:fine) {
+  html .product:hover { transform:translateY(-5px); box-shadow:0 13px 25px #123a791c; border-color:#7ba9ff; }
+  html .product:hover .art { transform:rotate(-7deg) scale(1.08); }
+}
+html .product.is-picked .art { transform:translateY(-3px) rotate(-5deg) scale(1.06); }
+html .pick-food[aria-pressed=true] .pick-mark { animation:pop-symbol .5s var(--ease); }
+html .switch button.active .ico,
+html .chip.active,html .status.s-ready { animation:pop-symbol .53s var(--ease); }
+html .mark .steam { animation:steam 2.2s ease-in-out 2; }
+html .hero.arriving:after { animation:arc .95s var(--ease); }
+html .status.s-progress { background:linear-gradient(110deg,#fff0cc 30%,#ffd475,#fff0cc 70%); background-size:280% 100%; animation:sheen 1.5s ease-out 2; }
+@keyframes steam { 0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px);opacity:.45} }
+@keyframes arc { from{transform:translateY(-50%) scale(.25)} }
+@keyframes sheen { from{background-position:95% 0} to{background-position:0 0} }
+/* Independent flight layer. Transforms are relative to the actual add button and bag. */
+.flying { pointer-events:none; position:fixed; width:56px; height:56px; display:grid; place-items:center;
+          z-index:100; border-radius:50%; background:white; box-shadow:0 10px 28px #123a7936; border:2px solid #7ba9ff;
+          font-size:32px; animation:to-bag .84s both; }
+@keyframes to-bag {
+  0% { transform:translate(0,0) scale(.7); animation-timing-function:ease-out; }
+  25% { transform:translate(var(--lift-x),var(--lift-y)) rotate(-12deg) scale(1.16); animation-timing-function:ease-in; }
+  66% { transform:translate(var(--via-x),var(--via-y)) rotate(8deg) scale(.96); animation-timing-function:ease-out; }
+  100% { transform:translate(var(--tx),var(--ty)) rotate(16deg) scale(.18); }
+}
+
+dialog[open] { animation:open-reset .26s var(--ease); }
+@keyframes open-reset {from{transform:translateY(14px) scale(.975)} to{transform:none}}
+:root{--blue:#1354c6;--ink:#112e56;--deep:#083f9e;--muted:#465c78;--edge:#d6e1f1;background:#f8fbff;color:var(--ink);--ring:#1463be}
+body{min-height:100vh}
+.mark,.switch button.active,.chip.active,.primary,.toast{background:var(--blue)}
+.logo,.code-small,.stat b,.price{color:var(--blue)}
+.hero{background:linear-gradient(110deg,#0949b4,#1458cd 59%,#3379ef);color:#fff;min-height:152px;padding:26px 32px;gap:14px;flex-wrap:nowrap}
+.hero>div{flex:1}.hero p{color:#f1f7ff}.hero img{width:26%;max-width:266px;min-width:156px}
+.hero .pill{background:white;color:var(--deep);font-size:14px;min-width:max-content;padding:11px 15px}
+.hero:before,.hero:after{right:8%}.hero:after{right:11%;box-shadow:0 0 0 42px #ffffff15,inset 0 0 0 32px #ffffff10}
+.bag-link{background:#e9f2ff;color:var(--deep);border:1px solid #d2e4ff}
+.bag-link b{background:var(--blue);border-radius:20px;color:white;min-width:23px;line-height:23px}
+.art{background:#eff5ff}.art img,.flying img{width:96%;height:96%;object-fit:contain;pointer-events:none}
+.product[data-key="the"] .art,.product[data-key="cafe"] .art{background:#e9f1fc}
+.product[data-key="fraise"] .art{background:#fff3f4}
+.product[data-key="chocolat"] .art,.product[data-key="caramel"] .art{background:#fff6e9}
+.pick-food{color:var(--ink)}
+.product.is-picked{border-color:var(--blue);background:#f6faff;box-shadow:0 0 0 1px var(--blue),0 8px 22px #1354c613}
+.desc{padding-right:10px}.pick-mark{top:0}
+.option-row{display:flex;gap:4px;padding:3px;border-radius:12px;background:#ecf3ff;margin-top:auto}
+.option-row button{flex:1;border-radius:9px;font:inherit;font-size:13px;font-weight:650;color:#344f74;min-height:36px;line-height:1.2;padding:5px;border:none;background:none}
+.option-row [aria-pressed=true]{color:var(--deep);background:white;box-shadow:0 1px 5px #0d36782b}
+#products .prodfoot{margin-top:auto}
+.price{font-size:19px}
+.stat b{font-variant-numeric:tabular-nums}
+#staffView .topstats{margin:14px 0 26px}
+#staffView .hero{min-height:114px}
+.staff-day{margin:26px 0 0}
+#resetStats{font-size:14px;display:inline-flex;align-items:center;gap:6px}
+#resetStats:hover,.secondary:hover{background:#eff5ff}
+.stat .muted{font-weight:600}
+#today{margin-top:5px}
+.ticket-rows{display:grid;gap:4px;margin-top:10px;font-size:13px;line-height:1.5}
+.ticket-rows .muted{font-size:12px}
+.s-ready{background:#dbf5e9;color:#0b6546}
+.s-new{background:#e9f2ff;color:#104eb4}
+.s-done{background:#edf1f8;color:#455775}
+#collectForm input{margin-bottom:12px;font-size:17px;text-transform:uppercase}
+#collectProblem{color:#b91a35}
+#collectProblem:empty{display:none}
+#activeCounts{margin:6px 0 0}
+#history details{padding:12px 0;border-bottom:1px solid var(--edge)}
+#history summary{cursor:pointer;font-size:14px;line-height:1.55}
+#history summary strong{float:right}
+#history details:last-child{border:0}
+#trackCode{min-width:80px}
+#btnStudent,#btnStaff{min-height:40px}
+.order .actions button,.primary{min-height:42px}
+.qty button{width:32px;height:34px}
+@media(max-width:1110px){.hero{flex-wrap:wrap;display:grid;grid-template-columns:1fr auto;gap:12px}.hero img{grid-area:1/2/3/3;width:210px}.hero .pill{justify-self:start}.hero p{font-size:14px}#staffView .hero{display:flex}.chip{padding:9px 12px}.hero:before,.hero:after{right:-7%}}
+@media(max-width:850px){.topin{padding-block:7px;gap:6px}.hero{padding:21px}.hero img{width:170px}.top .switch{padding:3px}.hero h1{font-size:26px}}
+@media(max-width:635px){.hero{display:block;padding:18px}.hero img{position:absolute;right:4px;top:5px;width:29%;min-width:0}.hero h1{font-size:23px;max-width:73%}.hero p{font-size:13px}.hero .pill{display:inline-flex;margin-top:11px;font-size:12px;padding:7px 12px}.hero:before,.hero:after{display:none}#staffView .hero{display:block;min-height:0}#staffView h1{max-width:100%}#staffView .sectionhead{gap:10px}.chip{font-size:13px;padding:9px 10px}.navtrack input,.field input{font-size:16px}.stat{padding:13px}.stat b{font-size:23px}.sectionhead h2,h2{font-size:19px}.product .art{width:62px;height:60px}.item-title{font-size:16px}}
+@media(max-width:375px){.chip{font-size:12px;padding:8px}.product{padding:12px}.order{padding:14px}.hero h1{font-size:21px}.hero img{top:12px}.prodfoot .primary{padding-inline:13px}}
+@media(prefers-reduced-motion:reduce){.flying{display:none}html *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}}
+/* Les zones cliquables restent fixes, y compris pendant les clics rapides. */
+html .product:is(.arriving,.picked,:hover,:active),html .product :is(.pick-food,.option-row button,.prodfoot button):is(:hover,:active):not(:disabled){animation:none;transform:none}
+html .product .option-row button:hover{background:white}
+html .product .art,html .product .item-title,html .product .desc,html .product .pick-mark{pointer-events:none}
+html .product.arriving .art{animation:bakery-in .72s var(--ease) var(--lag,0ms) backwards}
+html .product.arriving :is(.item-title,.desc,.price){animation:label-in .58s var(--ease) var(--lag,0ms) backwards}
+html .product .art.popped{animation:pop-symbol .59s var(--ease)}
+.product:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.product.picked:after{animation:choice-ring .65s var(--ease)}
+.product.picked .price{animation:price-rise .5s var(--ease)}
+.option-row button[aria-pressed=true]{animation:option-pick .37s var(--ease)}
+html .product button[data-add]{position:relative;overflow:hidden;isolation:isolate}
+[data-add]:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#ffffff52,transparent 75%);transform:translateX(-110%)}
+[data-add].sent:after{animation:sent-light .54s ease-out}
+html #bag-link.popped{animation:bag-glow .55s var(--ease)}
+html #bag-link.popped .ico{animation:pop-symbol .5s var(--ease)}
+html .chip.active{animation:option-pick .44s var(--ease)}
+html .hero.arriving img{animation:tray-slide .94s var(--ease) both}
+html .hero.arriving h1{animation:title-slide .76s var(--ease) backwards}
+html .hero.arriving p{animation:title-slide .76s .09s var(--ease) backwards}
+html .flying{box-shadow:0 7px 17px #123a7940,0 0 0 5px #c1dcff69;overflow:hidden}
+html .flying img{width:49px;height:49px}
+html .cartrow.arriving{animation:cart-in .48s var(--ease)}
+html .cartrow.picked{animation:none}
+html .cartrow.picked .cartname{animation:price-rise .45s var(--ease)}
+@keyframes bakery-in{
+ from{transform:translateY(calc(var(--dy,52px)*.76)) rotate(-14deg) scale(.68)}
+ 55%{transform:translateY(-6px) rotate(6deg) scale(1.12)}
+ 78%{transform:translateY(2px) rotate(-2deg) scale(.97)}
+ to{transform:none}
+}
+@keyframes label-in{from{transform:translateY(calc(var(--dy,52px)*.32))}to{transform:none}}
+@keyframes choice-ring{0%{box-shadow:0 0 0 0 #1354c689}100%{box-shadow:0 0 0 10px #1354c600}}
+@keyframes option-pick{from{box-shadow:inset 0 0 0 3px #669bff}to{box-shadow:inset 0 0 0 0 #669bff00}}
+@keyframes price-rise{35%{transform:translateY(-5px);color:#1354c6}75%{transform:translateY(1px)}}
+@keyframes sent-light{to{transform:translateX(115%)}}
+@keyframes bag-glow{40%{background:#c7dfff;box-shadow:0 0 0 6px #1354c620}}
+@keyframes tray-slide{from{transform:translateX(42%) rotate(8deg) scale(.78)}64%{transform:translateX(-5%) rotate(-3deg) scale(1.04)}to{transform:none}}
+@keyframes title-slide{from{transform:translateX(-26px)}to{transform:none}}
+@keyframes cart-in{from{transform:translateX(14px)}to{transform:none}}
+@media(hover:hover) and (pointer:fine){
+ html .product:hover .art{transform:translateY(-5px) rotate(-7deg) scale(1.08)}
+ html .product:hover .item-title{color:var(--blue)}
+ html .product:hover{box-shadow:0 10px 25px #123a791c}
+}
+/* Retour visuel sans déplacement pour les personnes qui réduisent les mouvements. */
+@keyframes ink-choice{
+  0%{box-shadow:inset 0 0 0 3px #87b5ff,0 0 0 3px #1354c636}
+  100%{box-shadow:inset 0 0 0 1px #87b5ff00,0 0 0 3px #1354c600}
+}
+@keyframes ink-tray{0%{background-color:#c9e0ff}}
+@keyframes ink-added{0%,22%{background-color:#076b89}100%{background-color:#1354c6}}
+@media(prefers-reduced-motion:reduce){
+ html .product.arriving .art,html .product .art.popped,html .cartrow.arriving,html .cartrow.picked,html .stat.arriving,html .hero.arriving .pill{
+  animation:ink-tray .72s ease-out backwards!important;
+ }
+ html .product.arriving .art{animation-delay:var(--lag,0ms)!important}
+ html .product.picked:after,html .chip.active,html .option-row button[aria-pressed=true],html .switch button.active,html #bag-link.popped{
+  animation:ink-choice .64s ease-out!important;
+ }
+ html [data-add].sent{animation:ink-added .5s ease-out!important}
+ html [data-add].sent:after,html .product.arriving .art img{animation:none!important}
+ html .product:hover .art,html .product.is-picked .art,html .product:is(:hover,:active),html .chip:hover{transform:none!important}
+ html .product,html button,html .art{transition:background-color .22s,border-color .22s,color .22s,box-shadow .24s!important}
+ html .product:hover .art{background-color:#dceaff}
+}
