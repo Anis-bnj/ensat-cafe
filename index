@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>ENSA Café</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animations.css">
+</head>
+<body class="cafe">
+<div class="scroll-track" aria-hidden="true"><i id="read-line"></i></div>
+<header class="top"><div class="topin">
+<div class="logo">
+<span class="mark"><svg class="ico i-cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h14v4q0 6-7 6t-7-6Zm14 1h2c5 0 3 6-2 6M2 22h18"></path><g class="steam"><path d="M7 2q-2 2 0 4M12 2q-2 2 0 4"></path></g></svg></span><div>
+<b>ENSA Café</b>
+</div>
+</div>
+<nav class="switch" aria-label="Choisir un espace"><button id="btnStudent" class="active" type="button"><svg class="ico i-user" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21q1-7 9-7t9 7"></path><circle cx="12" cy="7" r="4"></circle></svg>Étudiant</button><button id="btnStaff" type="button"><svg class="ico i-cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h14v4q0 6-7 6t-7-6Zm14 1h2c5 0 3 6-2 6M2 22h18"></path><g class="steam"><path d="M7 2q-2 2 0 4M12 2q-2 2 0 4"></path></g></svg>Cafétéria</button></nav><div class="top-options">
+<button type="button" class="bag-link" id="bag-link" aria-label="Voir le panier"><svg class="ico i-cart" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3Zm4 2V6a4 4 0 0 1 8 0v3"></path></svg><b id="bag-count">0</b></button>
+</div>
+</div></header>
+<main class="shell">
+<div id="studentView">
+<section class="hero"><div>
+<h1>La pause à l’ENSA</h1>
+<p>Choisissez votre goûter et présentez votre ticket au comptoir quand il est prêt.</p>
+</div>
+<img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzUgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYnJlYWQiIHgxPSIwIiB5MT0iMCIgeDI9Ii4yMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRmODUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZDgxMjciLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYnJvd24iIHgxPSIwIiB5MT0iMCIgeDI9Ii4yMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZDlkMzAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhNzNhMTYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3VwIiB4MT0iMCIgeTE9IjAiIHgyPSIuMjIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmJkYmZmIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIwIiB5MT0iMCIgeDI9Ii4yMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzMzg4ZmMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzQwYWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iMTUwIiBjeT0iOTMiIHJ4PSIxMDgiIHJ5PSIxMSIgZmlsbD0iIzBhMzE3YTUwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA4IC02KSBzY2FsZSgxLjM2KSI+PGVsbGlwc2UgY3g9IjQ4IiBjeT0iNzAiIHJ4PSI0MyIgcnk9IjkiIGZpbGw9IiM4ZmI0ZTgiLz48ZWxsaXBzZSBjeD0iNDgiIGN5PSI2NyIgcng9IjQzIiByeT0iOCIgZmlsbD0iI2Y4ZmNmZiIvPjxwYXRoIGQ9Ik0zNyAyMFE0MiAxNiAzOCAxMlQzOSA0TTUxIDIxUTU3IDE3IDUyIDEzVDUzIDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg5YTdjNSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTczIDM1QzEwMSAyMSA5MiA2MSA3MiA1NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTc4YWQ5IiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkPSJNNzMgMzRDMTAxIDIxIDkyIDYxIDcyIDU1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZWY2ZmYiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xNCAzMFExNiA2NiAzNiA2OEg1N1E3NSA2NSA3OCAzMFoiIGZpbGw9InVybCgjY3VwKSIgc3Ryb2tlPSIjNjY5NmQzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjIgNDdRNDcgNTUgNzIgNDZMNjQgNjFRNDcgNjggMzAgNjFaIiBmaWxsPSJ1cmwoI2JsdWUpIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI0NiIgY3k9IjMwIiByeD0iMzIiIHJ5PSI5IiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9IjQ2IiBjeT0iMzEiIHJ4PSIyOCIgcnk9IjYiIGZpbGw9IiM2NDM1MWQiLz48cGF0aCBkPSJNMzcgMzJRMzIgMjggNDEgMjhMNDYgMzBRNTcgMjYgNTUgMzFMNDYgMzRaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmOGRlYjciIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNiAxMikgc2NhbGUoMS4xNSkiPjxwYXRoIGQ9Ik03IDY5UTMgNTIgMTIgMzhMMjAgMzVRMjEgMjEgMzYgMjFRNDcgOSA2MyAxOVE4MCAxOSA4MiAzNVE5MSAzNiA5NCA1NEw5MiA3MlE4OSA3NiA4NCA2OEw3MSA1Nkw2MSA1NFE1NCA1OSA0MCA1NUwyOSA1N1EyMiA1OSAxMyA3MVE4IDc1IDcgNjlaIiBmaWxsPSJ1cmwoI2JyZWFkKSIgc3Ryb2tlPSIjYjU1MzFiIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNOSA2NFExOCA0MiAyOSA1MUwzMSA1NlEyMSA1OCAxMiA3MFpNNDEgNTVMMzUgMjRMNDIgNDNRNDkgNTAgNjAgNDhMNjMgMjFMNjEgNTRRNTQgNTggNDEgNTVNNjggNTRRNzcgNTAgODIgMzNMODIgNDNROTAgNTMgOTIgNzBMNzYgNTZaIiBmaWxsPSJ1cmwoI2Jyb3duKSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjAgMzVRMTkgNDQgMjkgNTZNMzUgMjJRMzUgNDAgNDEgNTVNNjMgMjBMNjEgNTRNODIgMzVRNzggNDggNzAgNTVNMTIgNDlMMjAgNTNNODIgNDlMODkgNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1NTMxYiIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cGF0aCBkPSJNNDIgMjRRNTAgMjAgNTcgMjRNMjggMzFMMzEgMjlNNjkgMjdMNzMgMzFNMTQgNDNMMTYgNDFNODUgNDBMODcgNDMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjNkMiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjxwYXRoIGQ9Ik01NyAxNnYxNE01MCAyM2gxNE0yNDUgNDl2MTZNMjM3IDU3aDE2TTIxNyAxMXYxME0yMTIgMTZoMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZGE4NiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+"><span class="pill" id="waitingPill">File vide</span></section><div class="layout">
+<section class="panel"><div class="sectionhead">
+<div>
+<h2>La carte du jour</h2>
+
+</div>
+<div class="count" id="productCount"></div>
+</div>
+<div class="categories" id="categories"></div>
+<div class="products" id="products"></div></section><aside class="stack"><section class="panel" id="basket" tabindex="-1"><h2>
+<svg class="ico i-cart" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3Zm4 2V6a4 4 0 0 1 8 0v3"></path></svg>Ma commande</h2>
+<div id="cart"></div>
+<button type="button" id="back-menu" class="back-menu">↑ Retour à la carte</button><div id="checkout"></div></section><section class="panel"><div class="sectionhead">
+<h2>
+<svg class="ico i-ticket" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v3m0 3v2m0 3v3"></path></svg>Mes tickets</h2>
+<button class="secondary" id="refreshTickets" type="button">Actualiser</button>
+</div>
+<div class="navtrack">
+<label for="trackCode" class="muted">Retrouver un ticket</label><input id="trackCode" autocapitalize="characters" autocomplete="off" maxlength="15" placeholder="E0001" aria-label="Numéro de ticket"><button id="trackBtn" class="secondary" type="button">Voir</button>
+</div>
+<div id="tracking" class="trackcards" style="margin-top:14px"></div></section></aside>
+</div>
+</div>
+<div id="staffView" class="hide">
+<section class="hero"><div>
+<h1>Tableau de préparation</h1>
+</div>
+<span class="pill" id="nextLabel">Prochain ticket <b id="nextCode">E0001</b></span></section><div class="sectionhead staff-day"><div><h2>Statistiques du jour</h2><div class="muted" id="today"></div></div><button type="button" class="secondary" id="resetStats" aria-haspopup="dialog">Réinitialiser les statistiques</button></div><div id="stats" class="topstats"></div>
+<section class="panel" style="margin-bottom:18px"><div class="sectionhead">
+<div><h2>Commandes en cours</h2><p class="muted" id="activeCounts"></p></div>
+<div class="navtrack">
+<button id="resetCounter" type="button" class="secondary" aria-haspopup="dialog">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg> Réinitialiser le compteur</button>
+</div></div>
+<div id="orders" class="orders" style="margin-top:17px"></div></section><section class="panel"><h2>Historique des retraits</h2>
+<div id="history" style="margin-top:12px"></div></section>
+</div>
+</main>
+<dialog id="statsDialog" aria-labelledby="statsTitle" aria-describedby="statsText">
+<form method="dialog"><h2 id="statsTitle">Remettre les statistiques à zéro ?</h2>
+<p id="statsText">Les quatre statistiques du jour repartiront de zéro. La file de préparation, les tickets et l’historique seront conservés.</p>
+<div class="dialog-actions"><button type="submit" class="secondary" autofocus value="cancel">Annuler</button><button class="primary" type="submit" value="reset">Remettre à zéro</button></div></form></dialog>
+<dialog id="collect" aria-labelledby="collectTitle">
+<form id="collectForm"><h2 id="collectTitle">Vérifier le ticket</h2><label class="field">Numéro présenté par l’étudiant<input id="codeInput" placeholder="E0001" required maxlength="15" autocomplete="off" autofocus></label>
+<label class="field" id="collectSeries" hidden>Numéro de série<input id="seriesInput" inputmode="numeric" autocomplete="off"></label>
+<p id="collectProblem" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" id="cancelCollect">Annuler</button><button class="primary" type="submit">Valider le retrait</button></div></form></dialog>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetText">
+  <form method="dialog">
+    <h2 id="resetTitle">Recommencer à E0001 ?</h2>
+    <p id="resetText">La prochaine commande portera le numéro <b>E0001</b>. Les commandes en cours et l’historique seront conservés.</p>
+    <div class="dialog-actions">
+      <button class="secondary" type="submit" autofocus value="cancel" id="cancelReset">Annuler</button>
+      <button class="primary" type="submit" value="reset" id="confirmReset">Réinitialiser</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="animations.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
